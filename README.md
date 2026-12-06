@@ -28,6 +28,7 @@ Profluent OS is not intended to diagnose or treat mental health conditions, repl
 
 ## Language and visual identity
 
+-**Profluent** is flow; it uses the metaphor of water to address how we need our emotions to flow out, either through text, voice messages, or a calm meditation.
 - **The Undercurrent** is the brand identity.
 - **The Fluents** is a possible community name; a community does not exist yet.
 - **In Confluence** is a metaphor for a moment of ease—not a clinical status or measure of mental health.
