@@ -1,48 +1,1212 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0A192F">
-  <title>Profluent OS — The Undercurrent</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--navy:#0A192F;--navy2:#0d2040;--teal:#64FFDA;--t06:rgba(100,255,218,.06);--t12:rgba(100,255,218,.12);--t22:rgba(100,255,218,.22);--t65:rgba(100,255,218,.65);--white:#E6F1FF;--muted:rgba(180,200,230,.68);--faint:rgba(180,200,230,.38);--glass:rgba(255,255,255,.04)}
-    html{scroll-behavior:smooth}body{background:var(--navy);color:var(--white);font:300 16px/1.65 'DM Sans',sans-serif;overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}a{color:inherit}nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:1rem 5vw;background:rgba(10,25,47,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--t12)}.brand{font-weight:500;letter-spacing:.08em;text-decoration:none}.brand span{display:block;color:var(--teal);font-size:.62rem;letter-spacing:.25em}.nav-links{display:flex;gap:1.6rem;list-style:none}.nav-links a{text-decoration:none;color:var(--muted);font-size:.86rem}.nav-links a:hover{color:var(--teal)}.pill{border:1px solid var(--t22);border-radius:30px;background:transparent;color:var(--teal);padding:.55rem 1.3rem}.pill:hover{background:var(--t12)}
-    #hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:8rem 1.5rem 4rem;position:relative;overflow:hidden}#hero-canvas{position:absolute;inset:0;pointer-events:none}.hero-inner{position:relative;max-width:720px}.eyebrow,.label{color:var(--teal);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase}.hero-title,.title,h2{font-family:'Cormorant Garamond',serif;font-weight:300}.hero-title{font-size:clamp(3.4rem,8vw,6.3rem);line-height:1.05;margin:1.3rem 0}.hero-title em,.accent{color:var(--teal)}.hero-sub{max-width:520px;margin:auto;color:var(--muted)}.actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}.primary,.ghost{border-radius:30px;padding:.8rem 1.6rem}.primary{background:var(--teal);color:var(--navy);border:0;font-weight:500}.primary:hover{background:#9affe8}.ghost{color:var(--white);background:var(--glass);border:1px solid var(--t22)}.ghost:hover{border-color:var(--teal);color:var(--teal)}
-    section{padding:6rem max(6vw,1.3rem)}.narrow{max-width:700px;margin:auto;text-align:center}.title{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:.6rem 0}.sub{color:var(--muted);max-width:600px}.questions{padding-top:5rem;padding-bottom:5rem}.question{font:300 clamp(1.7rem,4vw,2.7rem)/1.3 'Cormorant Garamond',serif;margin:2.5rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2.5rem}.card{background:var(--glass);border:1px solid var(--t12);border-radius:22px;padding:1.4rem}.card h3{font-size:1rem;margin:.5rem 0}.card p,.role p{font-size:.87rem;color:var(--muted)}.tag{display:inline-block;margin-top:.8rem;padding:.2rem .7rem;border:1px solid var(--t22);border-radius:20px;color:var(--teal);font-size:.7rem}.community{max-width:1250px;margin:auto}.community-layout,.journal-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;margin-top:2rem}.roles{display:grid;gap:.7rem}.role{display:flex;gap:.8rem;background:var(--glass);border:1px solid var(--t12);border-radius:16px;padding:1rem}.dot{width:7px;height:7px;margin-top:.5rem;flex:none;border-radius:50%;background:var(--teal)}.rules,.tabs,.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.rules{margin-bottom:1rem}.rule{font-size:.72rem;color:var(--t65);border:1px solid var(--t12);background:var(--t06);border-radius:20px;padding:.25rem .7rem}.tab{border:1px solid var(--t12);border-radius:20px;padding:.4rem .8rem;background:transparent;color:var(--muted);font-size:.8rem}.tab.active,.tab:hover{color:var(--teal);border-color:var(--teal);background:var(--t06)}.panel{display:none;margin-top:1rem}.panel.active{display:block}.post{margin-bottom:.8rem}.small{font-size:.78rem;color:var(--t65)}.post-actions{display:flex;gap:.5rem;margin-top:.7rem}.small-btn{background:transparent;color:var(--muted);border:1px solid var(--t12);border-radius:18px;padding:.35rem .7rem;font-size:.78rem}.small-btn:hover,.small-btn.active{color:var(--teal);border-color:var(--teal)}.report{margin-left:auto}.letter{font:italic 1.08rem/1.6 'Cormorant Garamond',serif;color:var(--white)}textarea,input{font:inherit;color:var(--white);background:var(--glass);border:1px solid var(--t12);border-radius:14px;padding:.8rem 1rem;width:100%;outline:none}textarea:focus,input:focus{border-color:var(--teal)}textarea::placeholder,input::placeholder{color:var(--faint)}textarea{resize:vertical;min-height:100px}.journal-layout{max-width:1050px;margin:2rem auto 0}.journal-copy p{color:var(--muted);margin:1rem 0}.moods{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}.mood{border:1px solid var(--t12);color:var(--muted);background:transparent;border-radius:20px;padding:.3rem .7rem;font-size:.78rem}.mood.active,.mood:hover{color:var(--teal);border-color:var(--teal)}.status{display:flex;justify-content:center;align-items:center;gap:1rem;margin:2rem}.status span{padding:1rem;border:1px solid var(--t22);border-radius:50%;color:var(--teal)}.form{max-width:580px;margin:auto;text-align:center}.form>*{margin:.5rem 0}.feedback{margin-top:3rem}.footer{border-top:1px solid var(--t12);padding:2rem 5vw;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.8rem}.modal{display:none;position:fixed;inset:0;z-index:20;background:rgba(4,12,24,.88);place-items:center;padding:1rem}.modal.open{display:grid}.modal-box{width:min(400px,100%);background:var(--navy2);border:1px solid var(--t22);border-radius:20px;padding:1.5rem}.reason{display:block;width:100%;text-align:left;margin:.45rem 0;background:transparent;border:1px solid var(--t12);border-radius:12px;padding:.65rem;color:var(--muted)}.reason.selected{color:var(--teal);border-color:var(--teal)}.notice{min-height:1.5em;color:var(--t65);font-size:.84rem;margin-top:.6rem}
-    @media(max-width:850px){.nav-links{display:none}.community-layout,.journal-layout{grid-template-columns:1fr}section{padding:4.5rem 1.2rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  </style>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=0de32486-c588-4db9-9ef3-50d70e07fac0
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profluent OS — The Undercurrent</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & TOKENS ─────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy:   #0A192F;
+  --navy2:  #0d2040;
+  --teal:   #64FFDA;
+  --t06:    rgba(100,255,218,0.06);
+  --t12:    rgba(100,255,218,0.12);
+  --t22:    rgba(100,255,218,0.22);
+  --t40:    rgba(100,255,218,0.40);
+  --t65:    rgba(100,255,218,0.65);
+  --white:  #E6F1FF;
+  --muted:  rgba(180,200,230,0.65);
+  --faint:  rgba(180,200,230,0.28);
+  --glass:  rgba(255,255,255,0.04);
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--t22); border-radius: 10px; }
+
+/* ── NAV ───────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5vw;
+  background: rgba(10,25,47,0.75);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--t12);
+  transition: background 0.3s;
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo-text { font-size: 1rem; font-weight: 500; color: var(--white); letter-spacing: 0.06em; }
+.nav-logo-sub  { font-size: 0.6rem; color: var(--teal); letter-spacing: 0.22em; display: block; margin-top: -2px; }
+.nav-links { display: flex; align-items: center; gap: 2.4rem; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.04em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--teal); }
+.nav-cta {
+  background: transparent; border: 1px solid var(--t22);
+  color: var(--teal); padding: 0.5rem 1.4rem; border-radius: 32px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+  font-weight: 400; letter-spacing: 0.06em; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.nav-cta:hover { background: var(--t12); border-color: var(--teal); }
+
+/* ── PAGE SHELL ────────────────────────────────────────────── */
+.page { display: none; }
+.page.on { display: block; }
+
+/* ── HERO ──────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 9rem 2rem 5rem;
+  position: relative; overflow: hidden;
+}
+#hero-canvas {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+.hero-eyebrow {
+  font-size: 0.68rem; letter-spacing: 0.3em;
+  color: var(--teal); margin-bottom: 1.8rem;
+  animation: fadeUp 0.9s ease 0.2s both;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 7vw, 6.2rem);
+  font-weight: 300; line-height: 1.06;
+  color: var(--white);
+  animation: fadeUp 0.9s ease 0.4s both;
+}
+.hero-title em { color: var(--teal); font-style: italic; }
+.hero-sub {
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  color: var(--muted); max-width: 480px;
+  margin: 1.4rem auto 0; line-height: 1.8;
+  animation: fadeUp 0.9s ease 0.6s both;
+}
+.hero-actions {
+  display: flex; gap: 0.9rem; margin-top: 2.6rem;
+  justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.9s ease 0.8s both;
+}
+.btn-primary {
+  background: var(--teal); color: var(--navy);
+  border: none; border-radius: 32px; padding: 0.85rem 2.2rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  font-weight: 500; letter-spacing: 0.05em; cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-primary:hover { background: #8fffea; transform: translateY(-1px); }
+.btn-ghost {
+  background: var(--glass); color: var(--white);
+  border: 1px solid var(--t22); border-radius: 32px;
+  padding: 0.85rem 2.2rem; font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 300; letter-spacing: 0.05em;
+  cursor: pointer; backdrop-filter: blur(10px);
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-ghost:hover { border-color: var(--teal); background: var(--t06); color: var(--teal); }
+.scroll-cue {
+  margin-top: 4rem;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0.5rem; color: var(--faint); font-size: 0.7rem;
+  letter-spacing: 0.2em; animation: fadeUp 0.9s ease 1.1s both;
+}
+.scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--t40), transparent); }
+
+/* ── QUESTIONS SECTION ─────────────────────────────────────── */
+#questions {
+  padding: 8rem 2rem; text-align: center;
+  max-width: 640px; margin: 0 auto;
+}
+.q-block { margin-bottom: 3rem; opacity: 0; transform: translateY(24px); transition: all 0.7s ease; }
+.q-block.vis { opacity: 1; transform: none; }
+.q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 300; line-height: 1.3; color: var(--white);
+}
+.q-text em { color: var(--teal); font-style: italic; }
+.q-divider { width: 48px; height: 1px; background: var(--t22); margin: 2rem auto; }
+.q-answer {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic; color: var(--muted);
+}
+
+/* ── SECTION SHARED ────────────────────────────────────────── */
+.sec { padding: 7rem 5vw; }
+.sec-label { font-size: 0.68rem; letter-spacing: 0.28em; color: var(--teal); margin-bottom: 0.8rem; }
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+  line-height: 1.2; color: var(--white); margin-bottom: 0.8rem;
+}
+.sec-sub { font-size: 0.9rem; color: var(--muted); max-width: 500px; line-height: 1.8; }
+
+/* ── FEATURES GRID ─────────────────────────────────────────── */
+#features { max-width: 1200px; margin: 0 auto; padding: 7rem 5vw; }
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 3.5rem; }
+.feat-card {
+  background: var(--glass); border: 1px solid var(--t12);
+  border-radius: 28px; padding: 1.8rem;
+  cursor: pointer; transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  position: relative; overflow: hidden;
+}
+.feat-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, var(--t06), transparent 65%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.feat-card:hover { border-color: var(--teal); background: var(--t06); transform: translateY(-3px); }
+.feat-card:hover::before { opacity: 1; }
+.feat-icon {
+  width: 42px; height: 42px; border-radius: 13px;
+  background: var(--t12); border: 1px solid var(--t22);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.1rem;
+}
+.feat-name { font-size: 1rem; font-weight: 500; color: var(--white); margin-bottom: 0.4rem; }
+.feat-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+.feat-pill {
+  display: inline-block; margin-top: 1rem;
+  font-size: 0.65rem; letter-spacing: 0.15em;
+  color: var(--teal); border: 1px solid var(--t22);
+  padding: 0.22rem 0.7rem; border-radius: 20px;
+}
+
+/* ── COMMUNITY SECTION ─────────────────────────────────────── */
+#community { max-width: 1200px; margin: 0 auto; }
+.comm-layout {
+  display: grid; grid-template-columns: 1fr 1.6fr;
+  gap: 5rem; align-items: start; margin-top: 3.5rem;
+}
+.comm-roles { display: flex; flex-direction: column; gap: 0.9rem; }
+.role-row {
+  background: var(--glass); border: 1px solid var(--t12);
+  border-radius: 20px; padding: 1.1rem 1.4rem;
+  display: flex; align-items: flex-start; gap: 1rem;
+  transition: border-color 0.22s, background 0.22s;
+}
+.role-row:hover { border-color: var(--teal); background: var(--t06); }
+.role-dot {
+  width: 7px; height: 7px; min-width: 7px;
+  border-radius: 50%; background: var(--teal);
+  margin-top: 6px;
+  box-shadow: 0 0 6px var(--t65);
+}
+.role-title { font-size: 0.92rem; font-weight: 500; color: var(--white); margin-bottom: 2px; }
+.role-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+/* ── COMMUNITY FEED PREVIEW ────────────────────────────────── */
+.feed-preview { display: flex; flex-direction: column; gap: 0; }
+.feed-tabs {
+  display: flex; gap: 0.5rem; margin-bottom: 1.2rem; flex-wrap: wrap;
+}
+.ftab {
+  padding: 0.45rem 1.1rem; border-radius: 20px; font-size: 0.82rem;
+  border: 1px solid var(--t12); color: var(--muted); background: transparent;
+  cursor: pointer; transition: all 0.2s;
+}
+.ftab.on { border-color: var(--teal); color: var(--teal); background: var(--t06); }
+.ftab:hover { border-color: var(--teal); color: var(--teal); }
+.tab-content { display: none; }
+.tab-content.on { display: block; }
+.post-card {
+  background: var(--glass); border: 1px solid var(--t12);
+  border-radius: 20px; padding: 1.3rem; margin-bottom: 1rem;
+  transition: border-color 0.22s;
+}
+.post-card:hover { border-color: var(--teal); }
+.post-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.9rem; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--t12); border: 1px solid var(--t22);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 500; color: var(--teal); flex-shrink: 0;
+}
+.post-name { font-size: 0.88rem; font-weight: 500; color: var(--white); }
+.post-role { font-size: 0.75rem; color: var(--t65); }
+.post-body { font-size: 0.88rem; color: var(--muted); line-height: 1.65; font-style: italic; margin-bottom: 1rem; }
+.post-actions { display: flex; gap: 0.6rem; }
+.pact {
+  display: flex; align-items: center; gap: 5px;
+  padding: 0.38rem 0.9rem; border-radius: 20px;
+  border: 1px solid var(--t12); background: transparent;
+  font-size: 0.78rem; color: var(--muted);
+  font-family: 'DM Sans', sans-serif; cursor: pointer;
+  transition: all 0.2s;
+}
+.pact:hover, .pact.on { border-color: var(--teal); color: var(--teal); background: var(--t06); }
+
+/* ── CONNECT CARDS ─────────────────────────────────────────── */
+.cc-card {
+  background: var(--glass); border: 1px solid var(--t12);
+  border-radius: 20px; padding: 1.3rem; margin-bottom: 1rem;
+  transition: border-color 0.22s;
+}
+.cc-card:hover { border-color: var(--teal); }
+.cc-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.8rem; }
+.cc-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--t12); border: 1px solid var(--t22);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 500; color: var(--teal); flex-shrink: 0;
+}
+.cc-name { font-size: 0.95rem; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+.cc-badges { display: flex; gap: 5px; flex-wrap: wrap; }
+.badge {
+  padding: 2px 9px; border-radius: 20px; font-size: 0.72rem;
+  background: var(--t06); border: 1px solid var(--t12); color: var(--t65);
+}
+.cc-note { font-size: 0.83rem; color: var(--muted); line-height: 1.55; margin-bottom: 0.9rem; }
+.cc-btns { display: flex; gap: 0.6rem; }
+.ccb {
+  padding: 0.5rem 1.2rem; border-radius: 14px; font-size: 0.8rem;
+  font-weight: 500; cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.ccb-p { background: var(--teal); color: var(--navy); border: none; }
+.ccb-p:hover { background: #8fffea; }
+.ccb-s { background: transparent; color: var(--t65); border: 1px solid var(--t12); }
+.ccb-s:hover { border-color: var(--teal); color: var(--teal); background: var(--t06); }
+
+/* ── TIMELINE ──────────────────────────────────────────────── */
+.tl-item { display: flex; gap: 1rem; padding-bottom: 1.2rem; }
+.tl-lw { display: flex; flex-direction: column; align-items: center; }
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 4px; }
+.tl-vl  { width: 1px; flex: 1; background: var(--t12); margin-top: 4px; }
+.tl-step { font-size: 0.72rem; color: var(--teal); letter-spacing: 0.1em; margin-bottom: 2px; }
+.tl-text { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+.tl-date { font-size: 0.72rem; color: var(--faint); margin-top: 3px; }
+
+/* ── JOURNAL SECTION ───────────────────────────────────────── */
+#journal-sec { max-width: 1200px; margin: 0 auto; }
+.journal-layout {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 5rem; align-items: start; margin-top: 3.5rem;
+}
+.journal-info h2 { margin-bottom: 1rem; }
+.journal-info p  { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+.journal-info em { color: var(--teal); font-style: normal; }
+.j-card {
+  background: var(--glass); border: 1px solid var(--t12);
+  border-radius: 24px; padding: 1.8rem;
+}
+.j-header {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 1rem;
+}
+.j-lbl { font-size: 0.72rem; color: var(--teal); letter-spacing: 0.14em; }
+.j-date { font-size: 0.72rem; color: var(--faint); }
+.jdots { display: flex; gap: 5px; margin-bottom: 1rem; }
+.jdot { width: 9px; height: 9px; border-radius: 50%; }
+textarea.jtext {
+  width: 100%; background: transparent; border: none; outline: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic;
+  color: var(--white); line-height: 1.75; resize: none; height: 130px;
+}
+textarea.jtext::placeholder { color: var(--faint); font-style: italic; }
+.j-divider { height: 1px; background: var(--t06); margin: 1rem 0; }
+.j-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+.mood-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.mc {
+  padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.78rem;
+  border: 1px solid var(--t12); color: var(--muted);
+  background: transparent; cursor: pointer; transition: all 0.2s;
+}
+.mc:hover, .mc.on { border-color: var(--teal); color: var(--teal); background: var(--t06); }
+.j-submit {
+  padding: 0.55rem 1.4rem; border-radius: 20px;
+  background: var(--teal); color: var(--navy);
+  border: none; font-family: 'DM Sans', sans-serif;
+  font-size: 0.84rem; font-weight: 500; cursor: pointer;
+  transition: background 0.2s;
+}
+.j-submit:hover { background: #8fffea; }
+.eval-card {
+  background: var(--t06); border: 1px solid var(--t22);
+  border-radius: 20px; padding: 1.4rem; margin-top: 1.2rem;
+  display: none;
+}
+.eval-card.show { display: block; }
+.eval-lbl { font-size: 0.7rem; color: var(--teal); letter-spacing: 0.14em; margin-bottom: 0.6rem; }
+.eval-body { font-size: 0.9rem; color: var(--white); line-height: 1.7; font-style: italic; margin-bottom: 0.8rem; }
+.eval-q { font-size: 0.82rem; color: var(--t65); line-height: 1.6; padding-top: 0.8rem; border-top: 1px solid var(--t12); }
+
+/* ── STATUS JOURNEY ────────────────────────────────────────── */
+#status-sec {
+  padding: 7rem 5vw; text-align: center;
+  max-width: 800px; margin: 0 auto;
+}
+.status-track {
+  display: flex; align-items: center;
+  justify-content: center; gap: 0;
+  margin: 3rem auto 1.5rem;
+}
+.s-node { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; flex: 1; }
+.s-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em;
+  transition: all 0.3s;
+}
+.s-stagnant { border: 1px solid rgba(136,146,176,0.25); color: var(--muted); background: transparent; }
+.s-turbulent { border: 1px solid var(--t22); color: var(--t65); background: var(--t06); }
+.s-profluent {
+  border: 1.5px solid var(--teal); color: var(--teal);
+  background: var(--t12); box-shadow: 0 0 24px var(--t12);
+}
+.s-connector { height: 1px; flex: 0.5; background: linear-gradient(to right, var(--t12), var(--t22)); }
+.s-label { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); }
+.s-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic; color: var(--muted); margin-top: 1.5rem;
+}
+
+/* ── WAITLIST + FEEDBACK ───────────────────────────────────── */
+#waitlist-sec {
+  max-width: 580px; margin: 0 auto;
+  padding: 8rem 2rem 5rem; text-align: center;
+}
+#waitlist-sec h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 300; margin-bottom: 0.6rem; }
+#waitlist-sec p  { font-size: 0.88rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.8; }
+.wl-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.wl-input {
+  background: var(--glass); border: 1px solid var(--t12);
+  border-radius: 32px; padding: 0.9rem 1.4rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  color: var(--white); outline: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+.wl-input::placeholder { color: var(--faint); }
+.wl-input:focus { border-color: var(--teal); background: var(--t06); }
+.wl-note { font-size: 0.75rem; color: var(--faint); font-style: italic; }
+
+#feedback-sec {
+  max-width: 580px; margin: 0 auto;
+  padding: 3rem 2rem 8rem;
+}
+.fb-divider { height: 1px; background: linear-gradient(to right, transparent, var(--t12), transparent); margin-bottom: 3rem; }
+#feedback-sec h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--white); margin-bottom: 0.4rem; }
+#feedback-sec p  { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.8rem; }
+.fb-field { margin-bottom: 1.1rem; }
+.fb-label { display: block; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 0.45rem; }
+.fb-textarea {
+  width: 100%; background: var(--glass); border: 1px solid var(--t12);
+  border-radius: 16px; padding: 0.9rem 1.1rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.84rem;
+  color: var(--white); outline: none; resize: none; height: 78px;
+  transition: border-color 0.25s;
+}
+.fb-textarea::placeholder { color: var(--faint); }
+.fb-textarea:focus { border-color: var(--teal); }
+.fb-btn {
+  width: 100%; background: transparent; color: var(--teal);
+  border: 1px solid var(--t12); border-radius: 32px; padding: 0.85rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+  letter-spacing: 0.06em; cursor: pointer; transition: all 0.2s;
+}
+.fb-btn:hover { border-color: var(--teal); background: var(--t06); }
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--t12);
+  padding: 2.5rem 5vw;
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+.ft-brand { font-size: 0.72rem; letter-spacing: 0.18em; color: var(--muted); }
+.ft-tag   { font-family: 'Cormorant Garamond', serif; font-size: 0.92rem; font-style: italic; color: var(--faint); }
+.ft-links { display: flex; gap: 1.4rem; list-style: none; }
+.ft-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.ft-links a:hover { color: var(--teal); }
+
+/* ── SIGN IN / UP OVERLAY ──────────────────────────────────── */
+.auth-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(10,25,47,0.92);
+  backdrop-filter: blur(12px);
+  align-items: center; justify-content: center;
+}
+.auth-overlay.on { display: flex; }
+.auth-box {
+  background: var(--navy2); border: 1px solid var(--t22);
+  border-radius: 28px; padding: 2.5rem;
+  width: 100%; max-width: 400px; position: relative;
+}
+.auth-close {
+  position: absolute; top: 1.2rem; right: 1.4rem;
+  background: none; border: none; color: var(--muted);
+  font-size: 1.2rem; cursor: pointer; transition: color 0.2s;
+}
+.auth-close:hover { color: var(--teal); }
+.auth-title { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 300; color: var(--white); margin-bottom: 0.4rem; }
+.auth-sub   { font-size: 0.84rem; color: var(--muted); margin-bottom: 1.6rem; }
+.auth-btn-row {
+  width: 100%; background: var(--t06); border: 1px solid var(--t12);
+  border-radius: 32px; padding: 0.75rem 1.1rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+  color: var(--white); cursor: pointer; display: flex;
+  align-items: center; gap: 0.8rem; margin-bottom: 0.7rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.auth-btn-row:hover { border-color: var(--teal); background: var(--t12); }
+.aico {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--t12); border: 1px solid var(--t22);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 500; color: var(--teal); flex-shrink: 0;
+}
+.auth-divider { display: flex; align-items: center; gap: 0.7rem; margin: 0.9rem 0; }
+.auth-div-line { flex: 1; height: 1px; background: var(--t12); }
+.auth-div-t { font-size: 0.72rem; color: var(--faint); letter-spacing: 0.1em; }
+.auth-input {
+  width: 100%; background: var(--t06); border: 1px solid var(--t12);
+  border-radius: 12px; padding: 0.75rem 1rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.86rem;
+  color: var(--white); outline: none; display: block;
+  transition: border-color 0.25s, background 0.25s; margin-bottom: 0.7rem;
+}
+.auth-input::placeholder { color: var(--faint); }
+.auth-input:focus { border-color: var(--teal); background: rgba(100,255,218,0.05); }
+.auth-terms { font-size: 0.72rem; color: var(--faint); text-align: center; margin-top: 0.9rem; line-height: 1.6; }
+.auth-terms a { color: var(--t65); cursor: pointer; }
+.auth-toggle { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 1rem; cursor: pointer; }
+.auth-toggle span { color: var(--teal); }
+
+/* ── ANIMATIONS ────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .comm-layout, .journal-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .feat-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 1rem 1.4rem; }
+  .nav-links { display: none; }
+  .sec { padding: 5rem 1.4rem; }
+}
+@media (max-width: 560px) {
+  .feat-grid { grid-template-columns: 1fr; }
+  .status-track { flex-direction: column; gap: 1rem; }
+  .s-connector { display: none; }
+}
+
+/* ── COMMUNITY RULES, REPORT, LETTERS ───────────────────────── */
+.rules-strip { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.rule-chip {
+  font-size: 0.74rem; color: var(--t65); border: 1px solid var(--t12);
+  background: var(--t06); border-radius: 20px; padding: 0.3rem 0.85rem;
+}
+.report-btn { margin-left: auto; }
+.report-btn:hover { border-color: var(--teal); color: var(--teal); }
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 300;
+  background: rgba(10,25,47,0.9); align-items: center; justify-content: center;
+}
+.modal-overlay.on { display: flex; }
+.modal-box {
+  background: var(--navy2); border: 1px solid var(--t22); border-radius: 24px;
+  padding: 2rem; width: 100%; max-width: 380px;
+}
+.modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; margin-bottom: 0.3rem; }
+.modal-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.1rem; }
+.reason-opt {
+  display: block; width: 100%; text-align: left; margin-bottom: 0.5rem;
+  background: transparent; border: 1px solid var(--t12); border-radius: 14px;
+  padding: 0.65rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.84rem;
+  color: var(--muted); cursor: pointer; transition: all 0.2s;
+}
+.reason-opt:hover, .reason-opt.on { border-color: var(--teal); color: var(--teal); background: var(--t06); }
+.modal-actions { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.modal-msg { font-size: 0.82rem; color: var(--t65); margin-top: 0.9rem; line-height: 1.6; display: none; }
+.letter-note { font-size: 0.84rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+.letter-card { background: var(--glass); border: 1px solid var(--t12); border-radius: 20px; padding: 1.3rem; margin-bottom: 1rem; }
+.letter-card:hover { border-color: var(--teal); }
+.letter-from { font-size: 0.74rem; color: var(--t65); letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+.letter-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; line-height: 1.7; color: var(--white); }
+textarea.letter-input {
+  width: 100%; background: var(--t06); border: 1px solid var(--t12); border-radius: 14px;
+  padding: 0.9rem 1rem; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+  font-style: italic; color: var(--white); outline: none; resize: none; height: 110px;
+  transition: border-color 0.25s;
+}
+textarea.letter-input:focus { border-color: var(--teal); }
+textarea.letter-input::placeholder { color: var(--faint); }
+.letter-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.letter-msg { font-size: 0.82rem; margin-top: 0.8rem; display: none; line-height: 1.6; }
+.letter-msg.warn { color: #ffb4a8; }
+.letter-msg.ok { color: var(--t65); }
+</style>
 </head>
 <body>
-  <nav><a class="brand" href="#hero">Profluent<span>OS · THE UNDERCURRENT</span></a><ul class="nav-links"><li><a href="#features">Features</a></li><li><a href="#community">Community</a></li><li><a href="#journal">Journal</a></li><li><a href="#waitlist">Waitlist</a></li></ul><a class="pill" href="#waitlist">Early access</a></nav>
-  <main>
-    <section id="hero"><canvas id="hero-canvas" aria-hidden="true"></canvas><div class="hero-inner"><p class="eyebrow">Profluent OS · The Undercurrent</p><h1 class="hero-title">Master the<br><em>undercurrent.</em></h1><p class="hero-sub">A concept for a calmer digital space: move from mental turbulence toward a little more flow, at your own pace.</p><div class="actions"><a class="primary" href="#waitlist">Join The Fluents →</a><a class="ghost" href="#features">Explore the MVP</a></div></div></section>
-    <section class="questions narrow"><p class="question">“Most apps try to <em class="accent">fix</em> you.”</p><p class="question">“What if the problem was <em class="accent">never you?</em>”</p><p class="question">“What happens when the <em class="accent">friction stops?</em>”</p><p class="sub">Profluent OS is a prototype—not therapy or a crisis service.</p></section>
-    <section id="features" class="community"><p class="label">The MVP concept</p><h2 class="title">Built for the fluid mind.</h2><p class="sub">A community concept and a private-journal concept, designed around reflection and connection.</p><div class="grid"><article class="card"><span class="accent">◌</span><h3>Flow Feed</h3><p>Share thoughts with a supportive community concept, anonymously or openly.</p><span class="tag">Community prototype</span></article><article class="card"><span class="accent">◎</span><h3>Anchor Circles</h3><p>Explore a concept for finding a small circle and connecting with care.</p><span class="tag">Connection concept</span></article><article class="card"><span class="accent">▤</span><h3>Private journal</h3><p>A place to write and reflect. This demo does not save entries or provide real AI analysis.</p><span class="tag">Journal prototype</span></article><article class="card"><span class="accent">⌁</span><h3>Progress timeline</h3><p>Imagine tracking personal progress privately or sharing selected milestones.</p><span class="tag">Timeline concept</span></article></div></section>
-    <section id="community" class="community"><p class="label">The Fluents</p><h2 class="title">A place to pour your heart into.</h2><p class="sub">This page shows sample content only; it is not a live community. Please do not enter sensitive personal information.</p><div class="community-layout"><div class="roles"><div class="role"><span class="dot"></span><div><h3>Share thoughts</h3><p>A concept for expressing what you're going through.</p></div></div><div class="role"><span class="dot"></span><div><h3>Reach out</h3><p>Offer kind words and encouragement.</p></div></div><div class="role"><span class="dot"></span><div><h3>Letters of encouragement</h3><p>A proposed feature; real moderation and delivery are not implemented.</p></div></div><div class="role"><span class="dot"></span><div><h3>Community safety</h3><p>Reporting and moderation need a real, staffed process before launch.</p></div></div></div><div><div class="rules"><span class="rule">Be kind</span><span class="rule">No bullying</span><span class="rule">Encouragement only</span></div><div class="tabs" role="tablist"><button class="tab active" data-tab="feed">Flow Feed</button><button class="tab" data-tab="connect">Connect</button><button class="tab" data-tab="letters">Letters</button><button class="tab" data-tab="timeline">Timeline</button></div><div class="panel active" id="feed"><article class="card post"><p class="small">Anonymous · Sample post</p><p>“I needed a safe place to say that today felt hard.”</p><div class="post-actions"><button class="small-btn hug">♡ Virtual Hug</button><button class="small-btn" data-report>Report</button></div></article><article class="card post"><p class="small">Community member · Sample post</p><p>“One small step still counts. I’m proud I kept going.”</p><div class="post-actions"><button class="small-btn hug">♡ Virtual Hug</button><button class="small-btn" data-report>Report</button></div></article></div><div class="panel" id="connect"><article class="card"><p class="small">Sample profile · fictional</p><h3>Kofi · 24</h3><p>Music · Looking for a supportive check-in circle.</p><div class="post-actions"><button class="small-btn" data-demo>Connect (demo)</button><button class="small-btn" data-report>Report</button></div></article></div><div class="panel" id="letters"><article class="card"><p class="small">A sample letter</p><p class="letter">“You don't have to have it figured out today. Showing up counts. Be gentle with yourself.”</p></article><article class="card"><label for="letter">Draft a kind note (demo only)</label><textarea id="letter" placeholder="Write a few encouraging words..."></textarea><div class="moods"><button class="mood active">Anonymous</button><button class="mood">With my name</button></div><button class="primary" data-demo>Preview letter</button><p class="notice" id="letter-note">This prototype does not send or moderate letters.</p></article></div><div class="panel" id="timeline"><article class="card"><p class="small">Sample timeline · fictional</p><p>Step 1 — shared that things felt difficult.</p><p>Step 2 — tried journaling for a few minutes.</p><p>Today — “I am not where I want to be, but I am not where I was.”</p></article></div></div></div></section>
-    <section id="journal"><div class="journal-layout"><div class="journal-copy"><p class="label">Private journal concept</p><h2 class="title">Write freely.<br>Flow honestly.</h2><p>This is a visual prototype. Journal entries are not saved, encrypted, or sent to an AI. Avoid typing private or sensitive information.</p><p>Before real journaling is offered, the app needs an honest privacy design, secure storage, and clear consent.</p></div><div class="card"><p class="small">A local, non-saving demo · <span id="date"></span></p><textarea id="journal-entry" placeholder="Try a non-sensitive test note..."></textarea><div class="moods"><button class="mood">Heavy</button><button class="mood">Hopeful</button><button class="mood">Calm</button><button class="mood">Lost</button><button class="mood">Grateful</button></div><button class="primary" id="reflect">Show sample reflection</button><p class="notice" id="reflect-note">No text leaves this page; the response is a fixed demo, not AI.</p></div></div></section>
-    <section class="narrow"><p class="label">Your journey</p><h2 class="title">Where are you today?</h2><p class="sub">A visual metaphor—not a diagnosis or measure of mental health.</p><div class="status"><span>Stagnant</span><span>Turbulent</span><span>Profluent</span></div></section>
-    <section id="waitlist" class="form"><p class="label">Early access</p><h2 class="title">Be first to flow.</h2><p class="sub">Waitlist sign-up is not connected yet. This demo will not collect your email.</p><input type="email" aria-label="Email address" placeholder="your@email.com"><button class="primary" data-demo>Join waitlist (demo)</button><p class="notice" id="waitlist-note"></p><div class="feedback"><p class="label">Shape the undercurrent</p><h2 class="title">Tell us what you need.</h2><p class="sub">Feedback form is a visual prototype and does not send responses.</p><textarea aria-label="Feedback" placeholder="What would make this useful to you?"></textarea><button class="ghost" data-demo>Preview feedback (demo)</button></div></section>
-  </main>
-  <footer class="footer"><span>Profluent OS · The Undercurrent</span><span>Founder-built MVP · Learning in public</span><a href="https://github.com/Louisa-Akor/Louisa">GitHub repository</a></footer>
-  <div class="modal" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title"><div class="modal-box"><h2 id="report-title" class="title">Report sample content</h2><p class="sub">Reporting is a visual demo; no report is sent or reviewed.</p><div id="reasons"><button class="reason">Bullying or unkind words</button><button class="reason">Romantic or sexual contact</button><button class="reason">Someone may be in danger</button><button class="reason">Spam or something else</button></div><div class="row"><button class="primary" id="send-report">Preview report</button><button class="ghost" id="close-report">Close</button></div><p class="notice" id="report-note"></p></div></div>
-  <script>
-    const canvas=document.querySelector('#hero-canvas'),ctx=canvas.getContext('2d');let particles=[];
-    function resize(){canvas.width=innerWidth;canvas.height=innerHeight;particles=Array.from({length:45},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+.3,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.18}))}resize();addEventListener('resize',resize);
-    function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const p of particles){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(100,255,218,.3)';ctx.fill();p.x=(p.x+p.vx+canvas.width)%canvas.width;p.y=(p.y+p.vy+canvas.height)%canvas.height}requestAnimationFrame(draw)}draw();
-    document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(el=>el.classList.remove('active'));button.classList.add('active');document.getElementById(button.dataset.tab).classList.add('active')}));
-    document.querySelectorAll('.hug,.mood').forEach(button=>button.addEventListener('click',()=>button.classList.toggle('active')));
-    document.querySelector('#date').textContent=new Date().toLocaleDateString();
-    document.querySelector('#reflect').addEventListener('click',()=>{document.querySelector('#reflect-note').textContent='Sample reflection: It took care to pause and write. Consider what might help you feel supported today.'});
-    document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>{const note=button.closest('.card,section')?.querySelector('.notice');if(note)note.textContent='Demo only: nothing was sent, saved, or shared.'}));
-    const modal=document.querySelector('#report-modal');document.querySelectorAll('[data-report]').forEach(button=>button.addEventListener('click',()=>{modal.classList.add('open');document.querySelector('#report-note').textContent='';document.querySelectorAll('.reason').forEach(r=>r.classList.remove('selected'))}));
-    document.querySelectorAll('.reason').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.reason').forEach(r=>r.classList.remove('selected'));button.classList.add('selected')}));
-    document.querySelector('#close-report').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',event=>{if(event.target===modal)modal.classList.remove('open')});
-    document.querySelector('#send-report').addEventListener('click',()=>{document.querySelector('#report-note').textContent=document.querySelector('.reason.selected')?'Demo only: no report was submitted.':'Choose a reason to preview.'});
-    document.querySelectorAll('.moods .mood').forEach(button=>button.addEventListener('click',()=>{button.parentElement.querySelectorAll('.mood').forEach(m=>m.classList.remove('active'));button.classList.add('active')}));
-  </script>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+      <circle cx="17" cy="17" r="16" stroke="rgba(100,255,218,0.18)" stroke-width="0.8"/>
+      <path d="M4 17 Q8 11 12 17 Q16 23 17 17 Q18 11 22 17 Q26 23 30 17"
+            stroke="#64FFDA" stroke-width="1.2" fill="none" stroke-linecap="round">
+        <animate attributeName="d"
+          values="M4 17 Q8 11 12 17 Q16 23 17 17 Q18 11 22 17 Q26 23 30 17;
+                  M4 17 Q8 23 12 17 Q16 11 17 17 Q18 23 22 17 Q26 11 30 17;
+                  M4 17 Q8 11 12 17 Q16 23 17 17 Q18 11 22 17 Q26 23 30 17"
+          dur="4s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="17" cy="17" r="2.8" fill="#64FFDA" opacity="0.85">
+        <animate attributeName="r" values="2.8;3.8;2.8" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.85;0.45;0.85" dur="3s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+    <div>
+      <span class="nav-logo-text">Profluent</span>
+      <span class="nav-logo-sub">OS</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#journal-sec">Journal</a></li>
+    <li><a href="#waitlist-sec">Waitlist</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openAuth('signin')">Sign In</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Profluent OS · The Undercurrent</p>
+    <h1 class="hero-title">Master the<br><em>undercurrent.</em></h1>
+    <p class="hero-sub">The first operating system designed for the fluid mind — helping you move from mental turbulence into a state of effortless flow.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openAuth('signup')">Join The Fluents →</button>
+      <button class="btn-ghost" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+    </div>
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     QUESTIONS
+══════════════════════════════════════════════════════════ -->
+<div id="questions">
+  <div class="q-block"><p class="q-text">"Most apps try to <em>fix</em> you."</p></div>
+  <div class="q-divider"></div>
+  <div class="q-block"><p class="q-text">"What if the problem was <em>never you?</em>"</p></div>
+  <div class="q-divider"></div>
+  <div class="q-block"><p class="q-text">"What happens when the <em>friction stops?</em>"</p></div>
+  <div class="q-divider"></div>
+  <p class="q-answer">Profluent OS doesn't treat. It flows.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURES
+══════════════════════════════════════════════════════════ -->
+<section id="features" class="sec">
+  <p class="sec-label">The MVP</p>
+  <h2 class="sec-title">Built for the fluid mind.</h2>
+  <p class="sec-sub">Two things, done deeply — a community to pour your heart into, and a journal to understand it.</p>
+  <div class="feat-grid">
+    <div class="feat-card" onclick="document.getElementById('community').scrollIntoView({behavior:'smooth'})">
+      <div class="feat-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M3 15c0-3 2.2-5 5-5s5 2 5 5" stroke="#64FFDA" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <circle cx="8" cy="6" r="2.8" stroke="#64FFDA" stroke-width="1.3" fill="none"/>
+          <path d="M15 12c1.7.5 3 2 3 4" stroke="rgba(100,255,218,0.45)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+          <circle cx="15" cy="6.5" r="2" stroke="rgba(100,255,218,0.45)" stroke-width="1.1" fill="none"/>
+        </svg>
+      </div>
+      <div class="feat-name">Share feelings &amp; thoughts</div>
+      <div class="feat-desc">Pour your heart out anonymously or openly. No judgment, no pressure — just a place where feelings are welcome.</div>
+      <span class="feat-pill">Flow Feed</span>
+    </div>
+    <div class="feat-card" onclick="document.getElementById('community').scrollIntoView({behavior:'smooth'})">
+      <div class="feat-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="6" cy="10" r="3" stroke="#64FFDA" stroke-width="1.3" fill="none"/>
+          <circle cx="14" cy="10" r="3" stroke="#64FFDA" stroke-width="1.3" fill="none"/>
+          <line x1="9" y1="10" x2="11" y2="10" stroke="rgba(100,255,218,0.5)" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="10" cy="4" r="2.2" stroke="rgba(100,255,218,0.35)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+      <div class="feat-name">Connect safely</div>
+      <div class="feat-desc">Find your people by compatibility. Two, three — you choose the size of your circle. So you never feel alone.</div>
+      <span class="feat-pill">Anchor Circles</span>
+    </div>
+    <div class="feat-card" onclick="document.getElementById('journal-sec').scrollIntoView({behavior:'smooth'})">
+      <div class="feat-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <rect x="3.5" y="2" width="12" height="16" rx="3" stroke="#64FFDA" stroke-width="1.3" fill="none"/>
+          <line x1="7" y1="7" x2="13" y2="7" stroke="rgba(100,255,218,0.6)" stroke-width="1" stroke-linecap="round"/>
+          <line x1="7" y1="10" x2="13" y2="10" stroke="rgba(100,255,218,0.6)" stroke-width="1" stroke-linecap="round"/>
+          <line x1="7" y1="13" x2="10" y2="13" stroke="rgba(100,255,218,0.3)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="feat-name">Private journal</div>
+      <div class="feat-desc">Write freely. Your entries are private by default and never shown to other users. Then let the AI reflect it back, gently.</div>
+      <span class="feat-pill">AI Evaluation</span>
+    </div>
+    <div class="feat-card" onclick="document.getElementById('community').scrollIntoView({behavior:'smooth'})">
+      <div class="feat-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M5 16 Q5 9 10 5 Q15 9 15 16" stroke="#64FFDA" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <animate attributeName="d" values="M5 16 Q5 9 10 5 Q15 9 15 16;M5 16 Q6 8 10 6 Q14 8 15 16;M5 16 Q5 9 10 5 Q15 9 15 16" dur="4s" repeatCount="indefinite"/>
+          </path>
+          <circle cx="10" cy="5" r="1.8" fill="#64FFDA" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="feat-name">Flow</div>
+      <div class="feat-desc">Share your progress step by step — privately or publicly. Let others witness your journey from Stagnant to Profluent.</div>
+      <span class="feat-pill">Timeline</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     COMMUNITY
+══════════════════════════════════════════════════════════ -->
+<section id="community" class="sec">
+  <p class="sec-label">The Fluents</p>
+  <h2 class="sec-title">"A place to pour your heart into."</h2>
+  <p class="sec-sub">No personal info is ever shared. You decide how much of yourself to bring.</p>
+  <div class="comm-layout">
+    <!-- LEFT: roles -->
+    <div class="comm-roles">
+      <div class="role-row">
+        <div class="role-dot"></div>
+        <div><div class="role-title">Share feelings &amp; thoughts</div><div class="role-desc">Write what you're going through. No name. No face. Just truth, waiting to be held by someone who gets it.</div></div>
+      </div>
+      <div class="role-row">
+        <div class="role-dot"></div>
+        <div><div class="role-title">Connect safely</div><div class="role-desc">Sign up to be seen and heard — privately or publicly. Real presence, on your terms.</div></div>
+      </div>
+      <div class="role-row">
+        <div class="role-dot"></div>
+        <div><div class="role-title">Reach out</div><div class="role-desc">Protect people with words and virtual hugs. Tell them they are loved. One message can shift a current.</div></div>
+      </div>
+      <div class="role-row">
+        <div class="role-dot"></div>
+        <div><div class="role-title">Timeline</div><div class="role-desc">Share your progress step by step — privately or publicly. Let others witness your flow.</div></div>
+      </div>
+      <div class="role-row">
+        <div class="role-dot"></div>
+        <div><div class="role-title">Letters of encouragement</div><div class="role-desc">Send a letter, anonymously or with your name, with only kind words. Letters are checked before delivery.</div></div>
+      </div>
+      <div class="role-row">
+        <div class="role-dot"></div>
+        <div><div class="role-title">Find your circle</div><div class="role-desc">Connect by compatibility. Two, three, or more — you choose. So you never feel alone again.</div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: feed preview -->
+    <div class="feed-preview">
+      <div class="rules-strip">
+        <span class="rule-chip">Be kind. No bullying.</span>
+        <span class="rule-chip">No romantic or sexual contact.</span>
+        <span class="rule-chip">Letters carry encouragement only.</span>
+      </div>
+      <div class="feed-tabs">
+        <div class="ftab on" data-tab="ct-feed">Flow Feed</div>
+        <div class="ftab" data-tab="ct-connect">Connect</div>
+        <div class="ftab" data-tab="ct-reach">Reach Out</div>
+        <div class="ftab" data-tab="ct-timeline">Timeline</div>
+        <div class="ftab" data-tab="ct-letters">Letters</div>
+      </div>
+
+      <!-- Flow Feed -->
+      <div class="tab-content on" id="ct-feed">
+        <div class="post-card">
+          <div class="post-head">
+            <div class="avatar">~</div>
+            <div><div class="post-name">Anonymous</div><div class="post-role">Sharing anonymously</div></div>
+          </div>
+          <div class="post-body">"I've been feeling invisible lately. Like I speak and nobody hears. I don't know if it gets better but I needed to say it somewhere safe."</div>
+          <div class="post-actions">
+            <button class="pact hug-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#64FFDA" stroke-width="1.2"><path d="M6.5 11.5S1 8 1 5a2.8 2.8 0 015.5 0 2.8 2.8 0 015.5 0C12 8 6.5 11.5 6.5 11.5z" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Virtual Hug</span></button>
+            <button class="pact"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#64FFDA" stroke-width="1.2"><path d="M1 2h11v8H8l-3 2.5V10H1z" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Reply</span></button>
+          <button class="pact report-btn" data-report="1">Report</button></div>
+        </div>
+        <div class="post-card">
+          <div class="post-head">
+            <div class="avatar">A</div>
+            <div><div class="post-name">Amara</div><div class="post-role">Open to connect</div></div>
+          </div>
+          <div class="post-body">"Three months clean from self-doubt spirals. Not perfect, but I feel lighter. Sharing because someone needs to hear it today."</div>
+          <div class="post-actions">
+            <button class="pact hug-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#64FFDA" stroke-width="1.2"><path d="M6.5 11.5S1 8 1 5a2.8 2.8 0 015.5 0 2.8 2.8 0 015.5 0C12 8 6.5 11.5 6.5 11.5z" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Virtual Hug</span></button>
+            <button class="pact"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#64FFDA" stroke-width="1.2"><path d="M1 2h11v8H8l-3 2.5V10H1z" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Reply</span></button>
+          <button class="pact report-btn" data-report="1">Report</button></div>
+        </div>
+      </div>
+
+      <!-- Connect -->
+      <div class="tab-content" id="ct-connect">
+        <div class="cc-card">
+          <div class="cc-head">
+            <div class="cc-av">K</div>
+            <div><div class="cc-name">Kofi · 24</div><div class="cc-badges"><span class="badge">Anxiety</span><span class="badge">Music</span><span class="badge">Open circle</span></div></div>
+          </div>
+          <div class="cc-note">"Looking for 2–3 people to check in with weekly. No pressure, just genuine presence."</div>
+          <div class="cc-btns"><button class="ccb ccb-p">Connect</button><button class="ccb ccb-s">Learn more</button><button class="ccb ccb-s" data-report="1">Report</button></div>
+        </div>
+        <div class="cc-card">
+          <div class="cc-head">
+            <div class="cc-av">S</div>
+            <div><div class="cc-name">Sera · 29</div><div class="cc-badges"><span class="badge">Grief</span><span class="badge">Art</span><span class="badge">1-on-1</span></div></div>
+          </div>
+          <div class="cc-note">"Lost someone important. Looking for one kind person who just gets it — no advice needed."</div>
+          <div class="cc-btns"><button class="ccb ccb-p">Connect</button><button class="ccb ccb-s">Learn more</button><button class="ccb ccb-s" data-report="1">Report</button></div>
+        </div>
+      </div>
+
+      <!-- Reach Out -->
+      <div class="tab-content" id="ct-reach">
+        <div class="post-card">
+          <div class="post-head">
+            <div class="avatar">~</div>
+            <div><div class="post-name">Anonymous</div><div class="post-role">Needs support</div></div>
+          </div>
+          <div class="post-body">"Today was really hard. I just need someone to tell me it's going to be okay. Even if they don't know me."</div>
+          <div class="post-actions">
+            <button class="pact hug-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#64FFDA" stroke-width="1.2"><path d="M6.5 11.5S1 8 1 5a2.8 2.8 0 015.5 0 2.8 2.8 0 015.5 0C12 8 6.5 11.5 6.5 11.5z" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Send a Hug</span></button>
+            <button class="pact"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#64FFDA" stroke-width="1.2"><path d="M1 2h11v8H8l-3 2.5V10H1z" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Assure them</span></button>
+          <button class="pact report-btn" data-report="1">Report</button></div>
+        </div>
+      </div>
+
+      <!-- Letters -->
+      <div class="tab-content" id="ct-letters">
+        <p class="letter-note">Write a letter of encouragement, or whatever you think someone needs to hear. Send it anonymously or with your name. Letters are checked before they are delivered.</p>
+        <div class="letter-card">
+          <div class="letter-from">A LETTER FOR YOU · FROM A FLUENT</div>
+          <div class="letter-text">"You don't have to have it figured out today. You showed up, and that counts. Be gentle with yourself — I'm rooting for you."</div>
+        </div>
+        <div class="letter-card">
+          <div class="letter-from">WRITE A LETTER</div>
+          <textarea class="letter-input" id="letter-text" placeholder="Something you wish someone had told you..."></textarea>
+          <div class="letter-row">
+            <div class="mood-chips">
+              <button class="mc on" data-who="anon">Anonymous</button>
+              <button class="mc" data-who="name">With my name</button>
+            </div>
+            <button class="j-submit" id="letter-send">Send letter →</button>
+          </div>
+          <div class="letter-msg" id="letter-msg"></div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="tab-content" id="ct-timeline">
+        <div class="post-card" style="padding:1.4rem">
+          <div class="tl-item"><div class="tl-lw"><div class="tl-dot"></div><div class="tl-vl"></div></div><div><div class="tl-step">Step 1 · Public</div><div class="tl-text">"Admitted I was struggling. Said it out loud for the first time."</div><div class="tl-date">3 weeks ago · Amara</div></div></div>
+          <div class="tl-item"><div class="tl-lw"><div class="tl-dot"></div><div class="tl-vl"></div></div><div><div class="tl-step">Step 2 · Public</div><div class="tl-text">"Started journaling every morning. Some days it's two words. That's enough."</div><div class="tl-date">2 weeks ago · Amara</div></div></div>
+          <div class="tl-item"><div class="tl-lw"><div class="tl-dot" style="box-shadow:0 0 0 3px rgba(100,255,218,0.18)"></div></div><div><div class="tl-step">Step 3 · Today</div><div class="tl-text">"I am not where I want to be. But I am not where I was."</div><div class="tl-date">Today · Amara</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     JOURNAL
+══════════════════════════════════════════════════════════ -->
+<section id="journal-sec" class="sec">
+  <div class="journal-layout">
+    <div class="journal-info">
+      <p class="sec-label">Private journal</p>
+      <h2 class="sec-title">Write freely.<br>Flow honestly.</h2>
+      <p>The journal isn't a to-do list. It's a river. Write what's moving through you — and let the AI gently reflect it back.</p>
+      <p>Never to fix you. Only to help you see. Every entry lives in your private <em>Memory Timeline</em>. <em>It is never shown to other users.</em></p>
+    </div>
+    <div>
+      <div class="j-card">
+        <div class="j-header">
+          <div class="jdots">
+            <div class="jdot" style="background:#FF5F57"></div>
+            <div class="jdot" style="background:#FFBD2E"></div>
+            <div class="jdot" style="background:#64FFDA;box-shadow:0 0 5px rgba(100,255,218,0.5)"></div>
+          </div>
+          <div style="display:flex;gap:1.5rem;align-items:center">
+            <span class="j-lbl">Morning Confluence</span>
+            <span class="j-date" id="jdate-web"></span>
+          </div>
+        </div>
+        <textarea class="jtext" id="jtext-web" placeholder="What's moving through you today?"></textarea>
+        <div class="j-divider"></div>
+        <div class="j-footer">
+          <div class="mood-chips">
+            <button class="mc">Heavy</button>
+            <button class="mc">Hopeful</button>
+            <button class="mc">Calm</button>
+            <button class="mc">Lost</button>
+            <button class="mc">Grateful</button>
+          </div>
+          <button class="j-submit" id="btn-reflect-web">Reflect →</button>
+        </div>
+      </div>
+      <div class="eval-card" id="eval-web">
+        <div class="eval-lbl">AI Evaluation</div>
+        <div class="eval-body">"We sense something moving beneath the surface — a quiet heaviness, but also the courage it took to write this down. That matters."</div>
+        <div class="eval-q">What would it feel like to carry this a little more gently today?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     STATUS JOURNEY
+══════════════════════════════════════════════════════════ -->
+<section id="status-sec">
+  <p class="sec-label" style="text-align:center">Your journey</p>
+  <h2 class="sec-title" style="text-align:center">Where are you today?</h2>
+  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);text-align:center;font-size:1rem;margin-top:0.3rem">You won't be there forever.</p>
+  <div class="status-track">
+    <div class="s-node">
+      <div class="s-circle s-stagnant">●</div>
+      <div class="s-label">Stagnant</div>
+    </div>
+    <div class="s-connector"></div>
+    <div class="s-node">
+      <div class="s-circle s-turbulent">〜</div>
+      <div class="s-label">Turbulent</div>
+    </div>
+    <div class="s-connector"></div>
+    <div class="s-node">
+      <div class="s-circle s-profluent">◎</div>
+      <div class="s-label">Profluent</div>
+    </div>
+  </div>
+  <p class="s-quote">"The water always starts still."</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     WAITLIST
+══════════════════════════════════════════════════════════ -->
+<section id="waitlist-sec">
+  <p class="sec-label">Early Access</p>
+  <h2>Be first to flow.</h2>
+  <p>Profluent OS is in early access. Join The Fluents and help build the undercurrent.</p>
+  <div class="wl-form">
+    <input class="wl-input" type="email" placeholder="your@email.com" id="wl-email"/>
+    <input class="wl-input" type="tel"   placeholder="Phone number (optional)"/>
+    <button class="btn-primary" id="wl-btn" style="width:100%;justify-content:center">Secure My Spot</button>
+    <p class="wl-note">No spam. No noise. Just a ripple when it's ready.</p>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback-sec">
+  <div class="fb-divider"></div>
+  <p class="sec-label">Shape the undercurrent</p>
+  <h2>Tell us what you need.</h2>
+  <p>This is your app. Help us build it right.</p>
+  <div class="fb-field">
+    <label class="fb-label">What do you struggle with most?</label>
+    <textarea class="fb-textarea" placeholder="Anxiety, loneliness, overwhelm..."></textarea>
+  </div>
+  <div class="fb-field">
+    <label class="fb-label">What would make you actually use a mental health app?</label>
+    <textarea class="fb-textarea" placeholder="Be honest — we want to know."></textarea>
+  </div>
+  <div class="fb-field">
+    <label class="fb-label">Any feature you wish existed?</label>
+    <textarea class="fb-textarea" placeholder="Dream freely."></textarea>
+  </div>
+  <button class="fb-btn" id="fb-btn">Send It In →</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-brand">Profluent OS · The Undercurrent</div>
+  <div class="ft-tag">"Quiet, powerful, and perfectly smooth."</div>
+  <ul class="ft-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#journal-sec">Journal</a></li>
+    <li><a href="#">Privacy</a></li>
+  </ul>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     AUTH OVERLAY
+══════════════════════════════════════════════════════════ -->
+<!-- REPORT MODAL -->
+<div class="modal-overlay" id="report-modal">
+  <div class="modal-box">
+    <div class="modal-title">Report this</div>
+    <div class="modal-sub">Tell us what's wrong. A real person reviews every report.</div>
+    <button class="reason-opt">Bullying or unkind words</button>
+    <button class="reason-opt">Romantic or sexual contact</button>
+    <button class="reason-opt">Someone may be in danger</button>
+    <button class="reason-opt">Spam</button>
+    <button class="reason-opt">Something else</button>
+    <div class="modal-actions">
+      <button class="btn-primary" id="report-submit" style="flex:1">Send report</button>
+      <button class="btn-ghost" id="report-cancel">Cancel</button>
+    </div>
+    <div class="modal-msg" id="report-msg"></div>
+  </div>
+</div>
+
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+    <div id="auth-signin-view">
+      <div class="auth-title">Welcome back.</div>
+      <div class="auth-sub">Sign in and continue your flow.</div>
+      <button class="auth-btn-row"><div class="aico">G</div>Continue with Google</button>
+      <button class="auth-btn-row"><div class="aico" style="font-size:13px">&#63743;</div>Continue with Apple</button>
+      <div class="auth-divider"><div class="auth-div-line"></div><span class="auth-div-t">OR</span><div class="auth-div-line"></div></div>
+      <input class="auth-input" type="email"    placeholder="Email address"/>
+      <input class="auth-input" type="password" placeholder="Password"/>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:4px">Sign In →</button>
+      <p class="auth-terms">By continuing you agree to our <a>Terms</a> and <a>Privacy Policy</a>. Age 13+.</p>
+      <p class="auth-toggle">No account? <span onclick="switchAuth('signup')">Join The Fluents</span></p>
+    </div>
+    <div id="auth-signup-view" style="display:none">
+      <div class="auth-title">Join The Fluents.</div>
+      <div class="auth-sub">No real name needed. Your data is always yours.</div>
+      <button class="auth-btn-row"><div class="aico">G</div>Continue with Google</button>
+      <button class="auth-btn-row"><div class="aico" style="font-size:13px">&#63743;</div>Continue with Apple</button>
+      <div class="auth-divider"><div class="auth-div-line"></div><span class="auth-div-t">OR</span><div class="auth-div-line"></div></div>
+      <input class="auth-input" type="text"     placeholder="Your name (or stay anonymous)"/>
+      <input class="auth-input" type="email"    placeholder="Email address"/>
+      <input class="auth-input" type="tel"      placeholder="Phone number (optional)"/>
+      <input class="auth-input" type="password" placeholder="Create a password"/>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:4px">Create Account →</button>
+      <p class="auth-terms">Your journal stays private. <a>Privacy Policy</a></p>
+      <p class="auth-toggle">Have an account? <span onclick="switchAuth('signin')">Sign In</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+/* ── Canvas background ─────────────────────────────────── */
+const canvas = document.getElementById('hero-canvas');
+const ctx    = canvas.getContext('2d');
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+const particles = Array.from({length: 55}, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  r: Math.random() * 1.4 + 0.3,
+  vx: (Math.random() - 0.5) * 0.28,
+  vy: (Math.random() - 0.5) * 0.18,
+  o: Math.random() * 0.35 + 0.08
+}));
+
+function drawBg() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(100,255,218,${p.o})`;
+    ctx.fill();
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+  });
+  const t = Date.now() / 5000;
+  for (let w = 0; w < 3; w++) {
+    ctx.beginPath();
+    ctx.strokeStyle = `rgba(100,255,218,${0.035 + w * 0.012})`;
+    ctx.lineWidth = 0.5;
+    const amp = 35 + w * 18, freq = 0.0025 + w * 0.0008, phase = t + w * 1.4;
+    for (let x = 0; x <= canvas.width; x += 5) {
+      const y = canvas.height * (0.38 + w * 0.16) + Math.sin(x * freq + phase) * amp;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+/* ── Scroll animations ─────────────────────────────────── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.18 });
+document.querySelectorAll('.q-block').forEach(el => io.observe(el));
+
+/* ── Navbar scroll ─────────────────────────────────────── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.background =
+    window.scrollY > 60 ? 'rgba(10,25,47,0.96)' : 'rgba(10,25,47,0.75)';
+});
+
+/* ── Community tabs ────────────────────────────────────── */
+document.querySelectorAll('.ftab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.ftab').forEach(t => t.classList.remove('on'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('on'));
+    tab.classList.add('on');
+    document.getElementById(tab.dataset.tab).classList.add('on');
+  });
+});
+
+/* ── Virtual hug toggle ────────────────────────────────── */
+document.querySelectorAll('.hug-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('on');
+    const span = btn.querySelector('span');
+    const on   = btn.classList.contains('on');
+    if (span.textContent.trim().startsWith('Send')) {
+      span.textContent = on ? ' Sent ✦' : ' Send a Hug';
+    } else {
+      span.textContent = on ? ' Hugged ✦' : ' Virtual Hug';
+    }
+  });
+});
+
+/* ── Mood chips ────────────────────────────────────────── */
+document.querySelectorAll('.mc').forEach(mc => {
+  mc.addEventListener('click', () => {
+    document.querySelectorAll('.mc').forEach(c => c.classList.remove('on'));
+    mc.classList.add('on');
+  });
+});
+
+/* ── Journal reflect ───────────────────────────────────── */
+document.getElementById('btn-reflect-web').addEventListener('click', () => {
+  const val = document.getElementById('jtext-web').value.trim();
+  const ev  = document.getElementById('eval-web');
+  if (val.length > 5) {
+    ev.classList.add('show');
+    ev.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+});
+
+/* ── Journal date ──────────────────────────────────────── */
+const jd = document.getElementById('jdate-web');
+if (jd) jd.textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+/* ── Waitlist ──────────────────────────────────────────── */
+document.getElementById('wl-btn').addEventListener('click', () => {
+  const email = document.getElementById('wl-email').value.trim();
+  const btn   = document.getElementById('wl-btn');
+  if (email.includes('@')) {
+    btn.textContent = 'You\'re on the list ✦';
+    btn.style.background = 'rgba(100,255,218,0.15)';
+    btn.style.color  = '#64FFDA';
+    btn.style.border = '1px solid rgba(100,255,218,0.35)';
+  } else {
+    btn.textContent = 'Enter a valid email first';
+    setTimeout(() => { btn.textContent = 'Secure My Spot'; }, 2000);
+  }
+});
+
+/* ── Feedback ──────────────────────────────────────────── */
+document.getElementById('fb-btn').addEventListener('click', () => {
+  const btn = document.getElementById('fb-btn');
+  btn.textContent = 'Received. Thank you. ✦';
+  btn.style.color = '#64FFDA';
+  btn.style.borderColor = 'rgba(100,255,218,0.35)';
+});
+
+/* ── Auth overlay ──────────────────────────────────────── */
+function openAuth(view) {
+  document.getElementById('auth-overlay').classList.add('on');
+  switchAuth(view);
+  document.body.style.overflow = 'hidden';
+}
+function closeAuth() {
+  document.getElementById('auth-overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+function switchAuth(view) {
+  document.getElementById('auth-signin-view').style.display = view === 'signin' ? 'block' : 'none';
+  document.getElementById('auth-signup-view').style.display = view === 'signup' ? 'block' : 'none';
+}
+document.getElementById('auth-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('auth-overlay')) closeAuth();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+
+/* ── Report modal (demo) ───────────────────────────────── */
+const reportModal = document.getElementById('report-modal');
+document.querySelectorAll('[data-report]').forEach(b => {
+  b.addEventListener('click', () => {
+    reportModal.classList.add('on');
+    document.getElementById('report-msg').style.display = 'none';
+    document.querySelectorAll('.reason-opt').forEach(r => r.classList.remove('on'));
+  });
+});
+document.querySelectorAll('.reason-opt').forEach(r => {
+  r.addEventListener('click', () => {
+    document.querySelectorAll('.reason-opt').forEach(x => x.classList.remove('on'));
+    r.classList.add('on');
+  });
+});
+document.getElementById('report-cancel').addEventListener('click', () => reportModal.classList.remove('on'));
+document.getElementById('report-submit').addEventListener('click', () => {
+  const picked = document.querySelector('.reason-opt.on');
+  const msg = document.getElementById('report-msg');
+  msg.style.display = 'block';
+  if (!picked) { msg.textContent = 'Pick a reason first.'; return; }
+  msg.textContent = picked.textContent.includes('danger')
+    ? 'Thank you. If someone is in immediate danger, please contact your local emergency services now.'
+    : 'Thank you. We will review this.';
+  setTimeout(() => reportModal.classList.remove('on'), 2200);
+});
+reportModal.addEventListener('click', e => { if (e.target === reportModal) reportModal.classList.remove('on'); });
+
+/* ── Letters (demo filter only: real moderation must run on the server) ── */
+document.querySelectorAll('#ct-letters .mc').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#ct-letters .mc').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+  });
+});
+const blocked = /\b(date me|be my (girlfriend|boyfriend)|kiss|sexy|dm me|send nudes|stupid|idiot|loser|kill yourself|hate you)\b/i;
+document.getElementById('letter-send').addEventListener('click', () => {
+  const text = document.getElementById('letter-text').value.trim();
+  const msg = document.getElementById('letter-msg');
+  msg.style.display = 'block';
+  if (text.length < 10) { msg.className = 'letter-msg warn'; msg.textContent = 'Write a little more before sending.'; return; }
+  if (blocked.test(text)) {
+    msg.className = 'letter-msg warn';
+    msg.textContent = 'Letters are for encouragement only. Please remove romantic or unkind wording.';
+    return;
+  }
+  msg.className = 'letter-msg ok';
+  msg.textContent = 'Your letter is on its way. It will be checked, then delivered.';
+  document.getElementById('letter-text').value = '';
+});
+</script>
 </body>
 </html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="0de32486-c588-4db9-9ef3-50d70e07fac0" data-app-host="app.netlify.com" data-account-tier="free"></script>
