@@ -2,9 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=0de32486-c588-4db9-9ef3-50d70e07fac0
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Profluent OS — The Undercurrent</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -558,6 +555,31 @@ textarea.letter-input::placeholder { color: var(--faint); }
 .letter-msg { font-size: 0.82rem; margin-top: 0.8rem; display: none; line-height: 1.6; }
 .letter-msg.warn { color: #ffb4a8; }
 .letter-msg.ok { color: var(--t65); }
+
+.mp-demo{border:1px dashed var(--t40);color:var(--teal);border-radius:10px;padding:10px 14px;font-size:.85rem;margin-bottom:14px}
+.mp-log{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.mp-line{max-width:85%;padding:9px 14px;border-radius:12px;font-size:.92rem;background:var(--glass);border:1px solid var(--t12)}
+.mp-line.me{align-self:flex-end;border-color:var(--t40)}
+.mp-line.sys{align-self:center;max-width:100%;border:0;background:none;color:var(--muted);font-size:.82rem}
+.mp-line b{font-weight:500;color:var(--teal)}
+.mp-phrase{min-height:44px;display:flex;gap:8px;align-items:center;margin:10px 0}
+.mp-empty{color:var(--muted);font-size:.88rem}
+.mp-chip{background:var(--t12);border:1px solid var(--t40);color:var(--teal);border-radius:8px;padding:4px 12px}
+.mp-pads{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:12px}
+.mp-pad{height:56px;border-radius:10px;border:1px solid var(--t22);background:var(--t06);color:var(--white);cursor:pointer;font:inherit}
+.mp-pad:hover:not(:disabled){border-color:var(--teal);background:var(--t12)}
+.mp-pad:disabled,.mp-btn:disabled{opacity:.4;cursor:not-allowed}
+.mp-pad.lit{background:var(--teal);color:var(--navy)}
+.mp-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mp-btn{padding:9px 16px;font-size:.88rem}
+.mp-fine{color:var(--muted);font-size:.82rem;min-height:1.2em}
+
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;color:var(--muted);margin:.2rem 0 1rem;line-height:1.5}
+.consent input{margin-top:3px;accent-color:#64FFDA}
+.form-status{min-height:1.3em;font-size:.85rem;color:var(--teal);margin:.8rem 0 0}
+.fb-btn:disabled,#wl-btn:disabled{opacity:.6;cursor:wait}
+#feedback-sec .wl-input{width:100%}
 </style>
 </head>
 <body>
@@ -737,6 +759,7 @@ textarea.letter-input::placeholder { color: var(--faint); }
         <div class="ftab on" data-tab="ct-feed">Flow Feed</div>
         <div class="ftab" data-tab="ct-connect">Connect</div>
         <div class="ftab" data-tab="ct-reach">Reach Out</div>
+        <div class="ftab" data-tab="ct-music">Play a note</div>
         <div class="ftab" data-tab="ct-timeline">Timeline</div>
         <div class="ftab" data-tab="ct-letters">Letters</div>
       </div>
@@ -798,8 +821,34 @@ textarea.letter-input::placeholder { color: var(--faint); }
           <div class="post-actions">
             <button class="pact hug-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#64FFDA" stroke-width="1.2"><path d="M6.5 11.5S1 8 1 5a2.8 2.8 0 015.5 0 2.8 2.8 0 015.5 0C12 8 6.5 11.5 6.5 11.5z" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Send a Hug</span></button>
             <button class="pact"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="#64FFDA" stroke-width="1.2"><path d="M1 2h11v8H8l-3 2.5V10H1z" stroke-linecap="round" stroke-linejoin="round"/></svg><span> Assure them</span></button>
+          <button class="pact" id="mpFromPost">Play a note instead</button>
           <button class="pact report-btn" data-report="1">Report</button></div>
         </div>
+      </div>
+
+      <!-- Play a note -->
+      <div class="tab-content" id="ct-music">
+        <div class="mp-demo">Demo: your partner below is simulated. In the real app, a person who accepted your invitation would answer.</div>
+        <p class="letter-note">Take turns. You play a short phrase of up to four notes, and your partner answers. There is no free text here, only notes and a few set messages. You can leave at any time.</p>
+        <div class="mp-log" id="mpLog" aria-live="polite"><div class="mp-line mp-sys">Anonymous invited you to play a note. You accepted.</div></div>
+        <div class="mp-phrase" id="mpPhrase" aria-label="Your phrase"><span class="mp-empty">Tap notes to build your phrase</span></div>
+        <div class="mp-pads" id="mpPads"></div>
+        <div class="mp-row">
+          <button class="btn-primary mp-btn" id="mpSend">Send phrase</button>
+          <button class="btn-ghost mp-btn" id="mpUndo">Undo note</button>
+          <button class="btn-ghost mp-btn" id="mpAll">Hear it all</button>
+        </div>
+        <div class="mp-row" id="mpMsgs">
+          <button class="btn-ghost mp-btn" data-m="I liked that">I liked that</button>
+          <button class="btn-ghost mp-btn" data-m="Let's keep going">Let's keep going</button>
+          <button class="btn-ghost mp-btn" data-m="I need to stop">I need to stop</button>
+        </div>
+        <div class="mp-row">
+          <button class="btn-ghost mp-btn" id="mpLeave">Leave</button>
+          <button class="btn-ghost mp-btn" id="mpBlock">Block</button>
+          <button class="btn-ghost mp-btn report-btn" data-report="music">Report</button>
+        </div>
+        <p class="mp-fine" id="mpFine"></p>
       </div>
 
       <!-- Letters -->
@@ -914,33 +963,49 @@ textarea.letter-input::placeholder { color: var(--faint); }
   <p class="sec-label">Early Access</p>
   <h2>Be first to flow.</h2>
   <p>Profluent OS is in early access. Join The Fluents and help build the undercurrent.</p>
-  <div class="wl-form">
-    <input class="wl-input" type="email" placeholder="your@email.com" id="wl-email"/>
-    <input class="wl-input" type="tel"   placeholder="Phone number (optional)"/>
-    <button class="btn-primary" id="wl-btn" style="width:100%;justify-content:center">Secure My Spot</button>
+  <form class="wl-form" name="waitlist" id="wl-form">
+    <input type="hidden" name="access_key" value="509a6583-d758-406d-a76c-624f80c1097f">
+    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"/></label></p>
+    <input class="wl-input" type="email" name="email" placeholder="your@email.com" id="wl-email" required autocomplete="email"/>
+    <label class="consent"><input type="checkbox" name="consent" value="yes" required/> I agree to be emailed about Profluent OS. You can ask me to delete your email at any time.</label>
+    <button class="btn-primary" id="wl-btn" type="submit" style="width:100%;justify-content:center">Secure My Spot</button>
+    <p class="form-status" id="wl-status" role="status" aria-live="polite"></p>
     <p class="wl-note">No spam. No noise. Just a ripple when it's ready.</p>
-  </div>
+  </form>
 </section>
 
 <!-- FEEDBACK -->
 <section id="feedback-sec">
   <div class="fb-divider"></div>
   <p class="sec-label">Shape the undercurrent</p>
-  <h2>Tell us what you need.</h2>
-  <p>This is your app. Help us build it right.</p>
-  <div class="fb-field">
-    <label class="fb-label">What do you struggle with most?</label>
-    <textarea class="fb-textarea" placeholder="Anxiety, loneliness, overwhelm..."></textarea>
-  </div>
-  <div class="fb-field">
-    <label class="fb-label">What would make you actually use a mental health app?</label>
-    <textarea class="fb-textarea" placeholder="Be honest — we want to know."></textarea>
-  </div>
-  <div class="fb-field">
-    <label class="fb-label">Any feature you wish existed?</label>
-    <textarea class="fb-textarea" placeholder="Dream freely."></textarea>
-  </div>
-  <button class="fb-btn" id="fb-btn">Send It In →</button>
+  <h2>Tell us what you think.</h2>
+  <p>This is an early prototype. Please tell us about the design, not about your own health. If you are struggling, please talk to someone you trust.</p>
+  <form name="feedback" id="fb-form">
+    <input type="hidden" name="access_key" value="509a6583-d758-406d-a76c-624f80c1097f">
+    <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"/></label></p>
+    <div class="fb-field">
+      <label class="fb-label" for="fb-q1">What would make you actually use an app like this?</label>
+      <textarea class="fb-textarea" id="fb-q1" name="would_use" maxlength="1500" placeholder="Be honest. We want to know."></textarea>
+    </div>
+    <div class="fb-field">
+      <label class="fb-label" for="fb-q2">Would you play a note with a stranger, a friend, or neither? Why?</label>
+      <textarea class="fb-textarea" id="fb-q2" name="play_a_note" maxlength="1500" placeholder="Your honest answer helps most."></textarea>
+    </div>
+    <div class="fb-field">
+      <label class="fb-label" for="fb-q3">Anything confusing, or anything that felt unsafe?</label>
+      <textarea class="fb-textarea" id="fb-q3" name="concerns" maxlength="1500" placeholder="Nothing is too small."></textarea>
+    </div>
+    <div class="fb-field">
+      <label class="fb-label" for="fb-q4">Any feature you wish existed?</label>
+      <textarea class="fb-textarea" id="fb-q4" name="wish" maxlength="1500" placeholder="Dream freely."></textarea>
+    </div>
+    <div class="fb-field">
+      <label class="fb-label" for="fb-mail">Email (optional, only if you want a reply)</label>
+      <input class="wl-input" type="email" id="fb-mail" name="reply_email" autocomplete="email" placeholder="your@email.com"/>
+    </div>
+    <button class="fb-btn" id="fb-btn" type="submit">Send It In →</button>
+    <p class="form-status" id="fb-status" role="status" aria-live="polite"></p>
+  </form>
 </section>
 
 <!-- FOOTER -->
@@ -1115,26 +1180,34 @@ const jd = document.getElementById('jdate-web');
 if (jd) jd.textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /* ── Waitlist ──────────────────────────────────────────── */
-document.getElementById('wl-btn').addEventListener('click', () => {
-  const email = document.getElementById('wl-email').value.trim();
-  const btn   = document.getElementById('wl-btn');
-  if (email.includes('@')) {
-    btn.textContent = 'You\'re on the list ✦';
-    btn.style.background = 'rgba(100,255,218,0.15)';
-    btn.style.color  = '#64FFDA';
-    btn.style.border = '1px solid rgba(100,255,218,0.35)';
-  } else {
-    btn.textContent = 'Enter a valid email first';
-    setTimeout(() => { btn.textContent = 'Secure My Spot'; }, 2000);
-  }
-});
+const WEB3FORMS_KEY = '509a6583-d758-406d-a76c-624f80c1097f';
 
-/* ── Feedback ──────────────────────────────────────────── */
-document.getElementById('fb-btn').addEventListener('click', () => {
-  const btn = document.getElementById('fb-btn');
-  btn.textContent = 'Received. Thank you. ✦';
-  btn.style.color = '#64FFDA';
-  btn.style.borderColor = 'rgba(100,255,218,0.35)';
+function sendForm(form, btn, statusEl, okMsg, idleText, subject){
+  if(!form.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(form));
+  if(data['bot-field']){ form.reset(); statusEl.textContent = okMsg; return; } 
+  delete data['bot-field'];
+  if(WEB3FORMS_KEY.indexOf('PASTE_') === 0){
+    statusEl.textContent = 'The form is not connected yet. Nothing was sent or saved.'; return;
+  }
+  data.access_key = WEB3FORMS_KEY; data.subject = subject; data.from_name = 'Profluent OS';
+  btn.disabled = true; btn.textContent = 'Sending…'; statusEl.textContent = '';
+  fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)})
+    .then(r => r.json().then(j => { if(!r.ok || !j.success) throw new Error(String(r.status)); }))
+    .then(() => { form.reset(); btn.textContent = 'Sent ✦'; statusEl.textContent = okMsg; })
+    .catch(err => { btn.disabled = false; btn.textContent = idleText; const code = /^\d+$/.test(err.message) ? ' (error ' + err.message + ')' : ''; statusEl.textContent = 'That did not send' + code + '. Nothing was saved. Please try again in a moment.'; });
+}
+document.getElementById('wl-form').addEventListener('submit', e => {
+  e.preventDefault();
+  sendForm(e.target, document.getElementById('wl-btn'), document.getElementById('wl-status'), "You're on the list. Thank you.", 'Secure My Spot', 'Profluent OS: new waitlist signup');
+});
+document.getElementById('fb-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if(!['would_use','play_a_note','concerns','wish'].some(n => f.elements[n].value.trim())){
+    document.getElementById('fb-status').textContent = 'Please answer at least one question.'; return;
+  }
+  sendForm(f, document.getElementById('fb-btn'), document.getElementById('fb-status'), 'Thank you. A real person reads every response.', 'Send It In →', 'Profluent OS: new feedback');
 });
 
 /* ── Auth overlay ──────────────────────────────────────── */
@@ -1207,6 +1280,35 @@ document.getElementById('letter-send').addEventListener('click', () => {
   document.getElementById('letter-text').value = '';
 });
 </script>
+<script>
+(function(){
+const N=[['C',60],['D',62],['E',64],['F',65],['G',67],['A',69],['B',71],['C',72]];
+let ctx=null,phrase=[],melody=[],busy=false,over=false;
+const $=id=>document.getElementById(id);
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function tone(m,t0,d){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+(t0||0);o.type='triangle';o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+(d||.4));o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+(d||.4)+.05)}catch(e){}}
+function playSeq(seq){seq.forEach((m,i)=>tone(m,i*.38,.4))}
+const names=seq=>seq.map(m=>N.find(n=>n[1]===m)[0]).join(' ');
+function line(cls,html){const d=document.createElement('div');d.className='mp-line '+cls;d.innerHTML=html;$('mpLog').appendChild(d);d.scrollIntoView({block:'nearest'});return d}
+function drawPhrase(){const el=$('mpPhrase');el.innerHTML=phrase.length?phrase.map(m=>'<span class="mp-chip">'+names([m])+'</span>').join(''):'<span class="mp-empty">Tap notes to build your phrase</span>';$('mpSend').disabled=!phrase.length||busy||over;$('mpUndo').disabled=!phrase.length||busy||over}
+function lock(){document.querySelectorAll('.mp-pad,#mpMsgs button').forEach(b=>b.disabled=busy||over);$('mpSend').disabled=!phrase.length||busy||over;$('mpUndo').disabled=!phrase.length||busy||over}
+N.forEach(([n,m])=>{const b=document.createElement('button');b.className='mp-pad';b.textContent=n;b.setAttribute('aria-label','Note '+n);b.onclick=()=>{if(phrase.length>=4)return;phrase.push(m);tone(m,0,.5);b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),160);drawPhrase()};$('mpPads').appendChild(b)});
+function partner(reply,delay){busy=true;lock();const t=line('sys','Demo partner is thinking…');setTimeout(()=>{t.remove();reply();busy=false;lock()},delay)}
+$('mpUndo').onclick=()=>{phrase.pop();drawPhrase()};
+$('mpSend').onclick=()=>{
+  const mine=phrase.slice();phrase=[];drawPhrase();melody.push(mine);
+  line('me','<b>You</b> played '+names(mine));playSeq(mine);
+  partner(()=>{const ans=mine.slice().reverse();ans[ans.length-1]=60;melody.push(ans);line('','<b>Demo partner</b> answered '+names(ans));playSeq(ans)},mine.length*380+1200);
+};
+$('mpAll').onclick=()=>{const all=melody.flat();if(all.length)playSeq(all);$('mpFine').textContent=all.length?'Playing the whole melody.':'Nothing to play yet.'};
+$('mpMsgs').onclick=e=>{const m=e.target.dataset&&e.target.dataset.m;if(!m)return;line('me','<b>You</b>: '+m);
+  if(m==='I need to stop'){over=true;lock();setTimeout(()=>line('','<b>Demo partner</b>: Take care. Leaving is always okay.'),500);line('sys','The session has ended. Nothing is saved except your melody.');}
+  else partner(()=>line('','<b>Demo partner</b>: '+(m==='I liked that'?'Me too. Your turn.':'Great. Play when you are ready.')),900)};
+$('mpLeave').onclick=()=>{over=true;lock();line('sys','You left. No explanation needed.')};
+$('mpBlock').onclick=()=>{over=true;lock();line('sys','Blocked. In the real app, this person could not invite you again.')};
+$('mpFromPost').onclick=()=>{const t=document.querySelector('.ftab[data-tab="ct-music"]');if(t)t.click();window.scrollTo({top:document.getElementById('community').offsetTop,behavior:'smooth'})};
+drawPhrase();lock();
+})();
+</script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="0de32486-c588-4db9-9ef3-50d70e07fac0" data-app-host="app.netlify.com" data-account-tier="free"></script>
