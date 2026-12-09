@@ -4,9 +4,9 @@
 
 **Status:** Early front-end prototype. Most buttons and filters are demonstrations. There is no backend, no accounts, and no stored journal yet. See [What is built and what is not](#what-is-built-and-what-is-not).
 
-- **Live demo:** [ADD YOUR VERCEL LINK]
+- **Live demo:**[https://profluentos.vercel.a]
 - **Feedback form:** Built into the demo (bottom of the page)
-- **Wiki:** [ADD YOUR WIKI LINK]
+- **Wiki:** [https://github.com/Profluent-OS/Profluent/wiki]
 - **Source code:** https://github.com/Profluent-OS/Profluent
 
 > **Important:** Profluent OS is a reflection tool, not a healthcare or crisis service, and does not replace professional support. It does not diagnose or treat mental-health conditions. If you or someone near you is in danger, contact your local emergency services.
