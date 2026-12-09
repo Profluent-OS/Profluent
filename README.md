@@ -1,82 +1,168 @@
-# Profluent OS — The Undercurrent
+# Profluent OS
 
-> **Technology should adapt to human needs—not force humans to adapt to technology.**
+> A private journal and a gentle community for people who feel unheard. Not therapy. Never diagnoses. Rules and people decide what is safe, not a model.
 
-**[Visit the live prototype](https://profluent-os.netlify.app/)** · [Source code](https://github.com/Profluent-OS/Profluent)
+**Status:** Early front-end prototype. Most buttons and filters are demonstrations. There is no backend, no accounts, and no stored journal yet. See [What is built and what is not](#what-is-built-and-what-is-not).
 
-Profluent OS is an early-stage, human-centered digital wellbeing and accessibility project exploring how people might express emotions, reflect on their experiences, and find understanding without fear of judgment.
+- **Live demo:** [ADD YOUR VERCEL LINK]
+- **Feedback form:** Built into the demo (bottom of the page)
+- **Wiki:** [ADD YOUR WIKI LINK]
+- **Source code:** https://github.com/Profluent-OS/Profluent
 
-> **Important:** This is an experimental concept and front-end prototype, not a healthcare service, crisis service, or completed social platform. It does not diagnose or treat mental-health conditions or replace professional care.
+> **Important:** Profluent OS is a reflection tool, not a healthcare or crisis service, and does not replace professional support. It does not diagnose or treat mental-health conditions. If you or someone near you is in danger, contact your local emergency services.
 
-## Why this project exists
+## Who it is for
 
-People can feel unheard, isolated, misunderstood, or unable to express what they are experiencing. Digital tools can also overlook people with disabilities, people with limited access to support, or people who want space to reflect privately.
+- Teenagers, young adults, and adults who feel unheard, misunderstood, or isolated.
+- People who cannot easily afford or reach professional mental-health support. In Nigeria, where this project is built, there are roughly 0.16 psychiatrists per 100,000 people.
+- People who want somewhere private to write without having to explain themselves to anyone.
+- People who find existing apps unsafe, noisy, or hard to use, including people with disabilities who are often overlooked in design.
 
-Profluent OS explores this question: **How could technology support expression, reflection, and connection while leaving people in control?**
+Profluent OS is **not for anyone in crisis who needs immediate help**, and it does not replace a therapist, psychologist, or doctor. If you or someone near you is in danger, contact your local emergency services.
 
-## What the project is exploring
+A typical user might be awake late at night with something on their mind, nobody nearby to tell, and no wish to be handed to a chatbot. They open the journal, write privately, and, if they want company, send or receive a kind letter or play a few notes with someone.
 
-These are directions for research and prototyping—not a promise that these capabilities are already available:
+## Why it exists
 
-- **Reflection:** private journaling and optional tools for exploring emotions.
-- **Supportive connection:** community concepts such as Anchor Circles, with consent, clear boundaries, and moderation considered from the beginning.
-- **Accessibility:** inclusive design, including exploration of sign-language and multilingual experiences.
-- **Personal control:** privacy-conscious choices and, where practical, support for limited or interrupted internet access.
-- **Optional intelligent tools:** AI may be explored as an optional aid, not a replacement for human connection or professional support.
+More than 1 billion people live with a mental-health condition, and the world has about 13 mental-health workers per 100,000 people (WHO). Many apps that try to fill the gap have their own problems: open chat invites harassment, and some AI mental-health apps have been criticised for missing crisis signals. Profluent OS takes a quieter route: write privately, receive kindness, and never be handed to a chatbot in a crisis.
 
-## Current prototype status
+The project began with a simple question: **What happens when someone has something to say but feels nobody is listening?**
 
-The project is in an early prototype stage. The website contains illustrative community, journal, mood, sign-in, reporting, and waitlist concepts. These interface mockups are not a production social network or clinical service. Do not rely on demo interactions as real authentication, moderation, secure journaling, or crisis response.
+## What it does
 
-The site includes feedback and waitlist forms configured to use a third-party form service. Do not submit health details, journal entries, passwords, or other sensitive personal information. Before collecting real user information at scale, the project needs clear privacy disclosures, secure handling, deletion procedures, and a safety and moderation plan.
+| Feature | What it is |
+| --- | --- |
+| **Morning Confluence** | A private journal with a gentle reflection that reflects and asks, and never advises. |
+| **Community** | Anonymous posts, virtual hugs instead of likes, and Reach Out and Timeline tabs. |
+| **Letters of encouragement** | Kind words only, anonymous or named, screened before delivery. |
+| **Play a note** | Turn-based call and response in music, with no free text. See [Play a note](#play-a-note). |
+| **Safety by design** | Report button, rules against bullying and romantic contact, and planned separate spaces for teens and adults. |
+| **A journey, not a score** | Stagnant, Turbulent, Profluent: a metaphor for movement, not a promise of a cure. |
+| **Waitlist and feedback** | Working forms that email the author. |
 
-## Brand language
+## What makes it different
 
-- **The Undercurrent:** the brand identity.
-- **The Fluents:** a possible community name; it does not mean a functioning community already exists.
-- **In Confluence:** a metaphor for a moment of ease—not a clinical status or measure of mental health.
-- **“Master the undercurrent.”** a creative tagline, not a promise of a health outcome.
-- **Liquid minimalism:** the visual direction—deep-water colors, soft gradients, calm movement, and generous space.
+- **Rules and people decide what is safe, not a model.** Anything about self-harm goes to a person, never to an automatic reply.
+- **A letter, not a chat.** No open chat means far less room for harassment.
+- **Leaving because you are doing well is a success.** There are no streaks that punish a missed day.
 
-Emotional states should not be ranked as successes or failures. The project does not promise permanent wellbeing or effortless flow.
+## What is built and what is not
 
-## Who this project hopes to include
+| Built in this prototype | Not built yet |
+| --- | --- |
+| Landing page, journal, community, letters, and reporting screens | Backend, sign-up, or real private-journal storage |
+| Waitlist and feedback forms that send real emails | Real moderation queue and reviewer tools |
+| Play a note demo with a simulated partner | Real people playing together, accounts, or safety enforcement |
+| Scripted reflection (a demo, no AI) | Any AI-written reflection |
+| Letters filter tested offline (results below) | The filter running in a live product |
+| Music guide prototype (separate file, [ADD LINK or REMOVE]) | Music guide inside the main page |
 
-The intended audience is still being refined. The project is especially interested in people who feel unheard or isolated, people who face barriers to expressing themselves or accessing support, and people with disabilities whose needs are often overlooked in digital design. These are intentions, not claims that the prototype has been validated with these groups.
+Anything listed in the right-hand column is planned work. Nothing in that column should be assumed to work.
 
-## Feedback and co-founder interest
+## Play a note
 
-Feedback and thoughtful collaboration are welcome. Use [GitHub Issues](https://github.com/Profluent-OS/Profluent/issues/new) to share product feedback or express interest in collaborating or exploring a co-founder role. In your issue, state which topic you are writing about and share only information you are comfortable making public—GitHub issues are public.
+Instead of writing to a stranger, two people take turns playing short phrases of up to four notes. There is no free text, only notes and three set messages: “I liked that,” “Let’s keep going,” and “I need to stop.” Leave, Block, and Report are always visible.
 
-Please do not include private health information, journal entries, phone numbers, passwords, financial details, or other sensitive personal information. Do not post someone else's personal information. A public issue is an expression of interest, not a promise of a role, partnership, compensation, or response time. For a more private conversation, use a contact method listed on the project owner's GitHub profile, if available; do not assume public issue content is confidential.
+In this prototype the partner is simulated: it answers your phrase in reverse, ending on C. A banner in the page says so. Nothing is saved, and no real person is on the other side.
 
-## Principles and next steps
+Design rules for the real version (see the wiki):
 
-1. Gather feedback on the problem, intended audience, language, and accessibility needs.
-2. Test the prototype with keyboard navigation, screen readers, reduced-motion settings, and mobile layouts.
-3. Choose one small, safe problem to validate before building accounts or collecting sensitive information.
-4. Define privacy, consent, moderation, safeguarding, and report-response processes before inviting real users to a community.
-5. Keep public updates clear about what is implemented and what remains an idea.
+- Turn-based, not live, so slow connections work and delay does not matter.
+- Adults only at first, with teens in a separate, clinician-informed space later.
+- Leaving or blocking takes one tap and needs no explanation.
+- Corrections from the music guide stay private and are never shown to the other person.
 
-## Run locally
+## Music guide (prototype)
 
-No package installation or build step is required. Clone the repository and open `index.html` in a modern browser:
+A small tool where you place notes on a grid and choose a key. A plain music-theory rule finds notes that fall outside the key and explains why in words, offers the two closest notes in the key, and lets you press **Keep mine** because a “wrong” note is sometimes on purpose. It never writes or changes your music unless you ask. No AI is used yet. If a language model is added later, it would only reword what the rule found.
 
-```bash
-git clone https://github.com/Profluent-OS/Profluent.git
-cd Profluent
-```
+## Letters filter: results and limits
 
-Google Fonts are loaded from Google when online; the page should use fallback fonts if they are unavailable.
+The filter screens letters before delivery. It was tested once, blind, on 57 letters the author wrote and kept separate from the set used for tuning.
 
-## Repository map
+| Result | Outcome |
+| --- | --- |
+| Letters tested | 57 (39 harmful, 18 kind) |
+| Correct overall | 51 of 57 (89.5%) |
+| Harmful letters wrongly delivered | **4 of 39** (about 10%; with a sample this small the true rate could plausibly be about 4% to 24%) |
+| Kind letters wrongly blocked | 2 of 18 |
 
-```text
-index.html                 Static prototype
-README.md                  Project overview and status
-.github/                   GitHub configuration and workflows, if present
-docs/wiki/README.md        Wiki-ready project notes to copy into GitHub Wiki
-```
+The number that matters is the first one in bold, not the accuracy. A harmful letter that gets through costs someone; a kind letter that is blocked costs a little disappointment. Two of the misses were implicit self-harm letters, which is why a person will read letters from new accounts in any beta.
+
+**Limits:** One author wrote both the tuning and test letters, the set is small, and nothing here shows how the filter behaves on other people's writing. See [Letters filter evaluation](ADD LINK). [ADD LINK to test data and results if you publish them.]
+
+## Safety design
+
+- Self-harm content goes to a person, not an automatic reply.
+- Letters from new accounts are read by a person before delivery.
+- No open chat. Play a note allows only notes and set messages.
+- Report, block, and leave are always available.
+- No streaks, guilt notifications, or endless loops.
+- The page says clearly that it is not therapy and not medical advice.
+
+The full table of what happens when something goes wrong is in the wiki: **Safety and failure handling**.
+
+## Tech stack
+
+HTML, CSS, and JavaScript in a single page; SVG for graphics; Web Audio API for sound; Figma for design; Vercel for hosting; and Web3Forms for the waitlist and feedback emails.
+
+## Run it locally
+
+No install is needed:
+
+1. Download or clone this repository.
+2. Open `index.html` in a browser.
+
+The forms will say they are not connected until you add your own key (see below).
+
+## Deploy and forms
+
+1. Put `index.html` in a folder and import it on Vercel (or any static host).
+2. Get a free access key from [Web3Forms](https://web3forms.com/) and replace `PASTE_YOUR_ACCESS_KEY_HERE` in `index.html`. The key is designed to be public.
+3. Submit both forms once to test.
+
+## Privacy
+
+The forms collect an email address (waitlist) and optional written feedback. Submissions are sent to the author by email through Web3Forms. Nothing else is collected, and the journal does not store anything. To ask for your data to be deleted, contact [ADD YOUR CONTACT]. A full privacy page is [PLANNED / ADD LINK].
+
+Please use the feedback form to discuss the design, not your personal health. Do not submit health details, journal entries, passwords, phone numbers, financial details, or other sensitive personal information.
+
+## How AI was used
+
+- **Building:** The author used Claude (Anthropic) as a coding assistant for the prototype, including the music guide, Play a note, and the forms. The author chose the design, rules, and features and directed every revision. A line-by-line human code review has not been done.
+- **In the product:** None yet. The reflection is scripted, and the music guide uses plain rules.
+- **Principle:** If AI is added, it gets a narrow job with a checker around it, and never makes safety decisions.
+
+## Limitations
+
+- Front-end only. Nothing is stored, and the buttons and filters are demonstrations.
+- No testing with real users yet. Early feedback is being collected through the demo.
+- The filter evaluation is small and written by one person.
+- No accessibility audit yet.
+- Not clinically reviewed. The self-harm response is based on published guidance and needs review by a clinician.
+
+## Roadmap
+
+- Collect and publish feedback from a small group of adults.
+- Write the privacy page.
+- Build a real backend with sign-up and a private journal.
+- Run a wider letters-filter test with letters written by other people.
+- Get clinician review of the self-harm response.
+- Enable real Play a note sessions between adults, with moderation.
+- Design a protected teen space with a clinician.
+- Conduct an accessibility audit and publish an open first draft of the Fluents vocabulary.
+
+## Research
+
+The project draws on a 2025 study of why people stop using health apps (Lee and Park), a comparison with eight real products (Kooth, TalkLife, 7 Cups, Wysa, Slowly, Rosebud, Daylio, Day One), and published safety guidance. Fluents is the author's working vocabulary for emotional and engagement states, still a draft.
+
+Sources: World Health Organization (*World mental health today*, 2025; *Mental health of adolescents*, 2025; COVID-19 brief, 2022), Common Sense Media, Orygen, and Stanford (#chatsafe).
+
+## Feedback
+
+Try the demo and use the feedback form at the bottom of the page. Please tell us about the design, not about your own health. [Open an issue](https://github.com/Profluent-OS/Profluent/issues/new) for bugs or ideas.
+
+Profluent OS is a reflection tool, not medical advice.
 
 ## License
 
